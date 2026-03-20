@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>🌹معايدة الى احلا شخص بحياتي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Cairo:wght@600&display=swap');
+
+body {
+    margin: 0;
+    text-align: center;
+    background: black;
+    color: white;
+    padding-top: 100px;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* خلفية النجوم */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: moveStars 60s linear infinite;
+    z-index: -1;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: 10000px 10000px; }
+}
+
+/* القلوب */
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* الكارد */
+.card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 30px;
+    margin: auto;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 0 20px gold;
+}
+
+/* خلفية العيد (الصورة الجديدة بدون نص) */
+.eid-bg {
+    background: url('https://scontent.xx.fbcdn.net/v/t1.15752-9/641808907_1369239778553870_2854289658234894373_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=101&ccb=1-7&_nc_sid=9f807c&_nc_ohc=uZ2c8gWI-N0Q7kNvwEMoXE1&_nc_oc=Adq8VnJ4MHDwoniuJ8lNvSCBkgGInyfWqzv2dNFkhuwoXnIU-k-ptJpoHnNb6zmVHMQmdykSOhe7ML3Dt-VbJBoe&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.xx&_nc_ss=7a30f&oh=03_Q7cD4wFe6pHsVaWSIw4NQVZmGtD-iGItfs8voERzfvOnHrJcMg&oe=69E3F1C1') no-repeat center center/cover;
+}
+
+/* النص */
+.eid-title {
+    font-family: 'Cairo', sans-serif;
+    color: gold;
+}
+
+.eid-text {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    line-height: 2;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1>قبل لا أعايدك سؤال بسيط 😊<br>تحبني 🙂؟</h1>
+
+<button id="yesBtn" style="padding:15px; background:#4CAF50; color:white; border:none; border-radius:10px; cursor:pointer;">
+اموت عليك 😍
+</button>
+
+<button id="noBtn" style="padding:15px; background:#f44336; color:white; border:none; border-radius:10px; cursor:pointer;">
+لاااع 😑
+</button>
+
+<h2 id="msg" style="color:yellow; margin-top:20px; min-height:24px;"></h2>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const msg = document.getElementById('msg');
+
+const messages = [
+    "لاااه هااي ليش 🥲",
+    "فكر مره ثانية حياتك تعتمد على هذا السؤال 🙃",
+    "بطل جذب واختار صح 😐",
+    "راح ادجك ترا 🔪😠",
+];
+
+let currentIndex = 0;
+
+// زر نعم
+yesBtn.addEventListener('click', function() {
+    document.body.classList.add("eid-bg");
+
+    document.body.innerHTML = `
+    <div class="card">
+         <p class="eid-text">
+        والله جنت ادري بيك تحبني بس مغلس 😅<br>
+             <h1 class="eid-title">🌙✨ عيد فطر مبارك 🎉</h1><br>
+        وكل عام وانت بخير وينعاد عليك بالصحة والعافية 🤍<br><br>
+        وان شاء الله تتقبل طاعتك ويخلي أيامك كلها سعادة وفرح 🌸<br><br>
+        اكيد حياتك فرح اذا اني بيها هنيالك بيه 😁
+        </p>
+    </div>
+    `;
+});
+
+// زر لا
+noBtn.addEventListener('click', function() {
+    if (currentIndex < messages.length) {
+        msg.innerText = messages[currentIndex];
+        currentIndex++;
+    } else {
+        msg.innerText = "اهوو افتهمنه ما تحبني بس دوس اي خلي نروح للمعايدة 🫩";
+    }
+});
+
+// القلوب
+document.addEventListener("click", function(e) {
+    let heart = document.createElement("div");
+    heart.innerText = "💖";
+    heart.style.position = "fixed";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = "20px";
+    heart.style.animation = "floatUp 1s ease-out";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+});
+</script>
+
+</body>
+</html>
